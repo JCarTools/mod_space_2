@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jetour - Supernova Disco</title>
+    <style>
+        body, html { margin: 0; padding: 0; background: #000; overflow: hidden; }
+        
+        canvas { 
+            display: block; 
+            filter: contrast(1.8) saturate(2.5) brightness(1.3) blur(0.4px); 
+            position: absolute; top: 0; left: 0; z-index: 1; 
+        }
+
+        /* Rainbow Velocity Fog */
+        .disco-fog {
+            position: absolute; top: 0; width: 60%; height: 100%;
+            pointer-events: none; z-index: 10; mix-blend-mode: screen;
+            animation: colorShift 4s infinite linear;
+        }
+        #fog-left { left: 0; background: linear-gradient(to right, rgba(255, 0, 255, 0.5), transparent); }
+        #fog-right { right: 0; background: linear-gradient(to left, rgba(0, 255, 255, 0.5), transparent); }
+
+        @keyframes colorShift {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        #car-container {
+            position: absolute; bottom: 8%; left: 50%;
+            transform: translateX(-50%); width: 235px; 
+            z-index: 20; pointer-events: none;
+        }
+        #car-img { 
+            width: 100%; 
+            filter: drop-shadow(0 0 40px #ff00ff) drop-shadow(0 0 80px #00ffff); 
+        }
+
+        #hud-frame {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('7Q.png'); background-size: 100% 100%;
+            pointer-events: none; z-index: 40;
+            filter: grayscale(1) brightness(4) contrast(2) drop-shadow(0 0 10px white);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="hud-frame"></div>
+    <div id="fog-left" class="disco-fog"></div>
+    <div id="fog-right" class="disco-fog"></div>
+    
+    <div id="car-container"><img src="car.png" id="car-img"></div>
+    <canvas id="c"></canvas>
+
+	<script src="app.js"></script>
+</body>
+</html>
